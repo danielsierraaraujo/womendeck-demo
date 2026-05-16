@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Deck - Red de Mujeres Profesionales</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        aura: {
+                            emerald: '#044e45',
+                            emeraldLight: '#0a6c60',
+                            blush: '#f9e8e5',
+                            pink: '#e8488a',
+                            sand: '#fdfbf7',
+                            dark: '#1a1a1a'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        .magazine-card { overflow: hidden; }
+        .magazine-card img { transition: transform 0.6s ease, filter 0.6s ease; filter: grayscale(100%); }
+        .magazine-card:hover img { transform: scale(1.05); filter: grayscale(0%); }
+
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; background: #e5e7eb; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        @keyframes bounce-chat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+        .animate-bounce-chat { animation: bounce-chat 1s infinite; }
+        .delay-chat-100 { animation-delay: 100ms; }
+        .delay-chat-200 { animation-delay: 200ms; }
+
+        .loader { border: 3px solid #f3f3f3; border-top: 3px solid #e8488a; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-aura-sand font-sans text-aura-dark antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 bg-aura-sand/80 backdrop-blur-md border-b border-aura-blush transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="#" class="hover:scale-105 transition-transform duration-300 flex items-center">
+                <img src="LOGO.png" alt="Women Deck Logo" class="h-10 md:h-12 w-auto object-contain">
+            </a>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#" class="text-aura-emerald border-b-2 border-aura-pink py-1">Inicio</a>
+                <a href="#historias" class="text-gray-600 hover:text-aura-emerald hover:-translate-y-0.5 transition-all">Historias</a>
+                <a href="#mentorias" class="text-gray-600 hover:text-aura-emerald hover:-translate-y-0.5 transition-all">Mentorías</a>
+                <a href="#comunidad" class="text-gray-600 hover:text-aura-emerald hover:-translate-y-0.5 transition-all">Comunidad</a>
+            </div>
+            <div class="flex items-center gap-4" id="nav-actions">
+                <button onclick="openAuthModal('login')" class="hidden md:block text-aura-emerald font-bold text-sm hover:text-aura-pink transition-colors">Iniciar Sesión</button>
+                <button onclick="openAuthModal('register')" class="hidden md:block bg-aura-emerald text-white px-6 py-2 rounded-full text-sm font-bold shadow-md hover:bg-aura-emeraldLight hover:shadow-lg active:scale-95 transition-all">Únete a Women Deck</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-20 overflow-hidden">
+        <section class="relative bg-aura-blush rounded-b-[3rem] mx-2 md:mx-6 overflow-hidden reveal">
+            <div class="absolute inset-0 z-0"><div class="w-full h-full bg-gradient-to-br from-aura-blush via-white to-aura-pink/10 opacity-60"></div></div>
+            <div class="relative z-10 max-w-5xl mx-auto px-6 py-24 md:py-32 flex flex-col items-center text-center">
+                <span class="text-xs font-bold tracking-[0.2em] text-aura-emerald uppercase mb-6 bg-white/50 px-4 py-1 rounded-full backdrop-blur-sm reveal delay-100">Red de mujeres profesionales</span>
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-aura-emerald mb-8 leading-tight reveal delay-200">
+                    Historias y conexiones que impulsan a <span class="text-aura-pink italic">mujeres</span>.
+                </h1>
+                <p class="text-gray-600 max-w-2xl mb-10 text-lg reveal delay-300">Únete a una plataforma diseñada para dar visibilidad, mentoría y apoyo a líderes en industrias donde necesitan ser vistas.</p>
+                <div id="hero-cta-container" class="reveal delay-300">
+                    <button onclick="openAuthModal('register')" class="inline-flex items-center justify-center px-8 py-4 bg-aura-emerald text-white rounded-full font-semibold shadow-lg hover:bg-aura-emeraldLight active:scale-95 transition-all duration-300">
+                        Únete a la comunidad <span class="material-symbols-outlined ml-2 text-xl">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="historias" class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="border-b border-gray-200 pb-4 mb-12 flex items-end justify-between reveal">
+                <div><h2 class="text-3xl md:text-4xl font-serif font-bold text-aura-emerald">Historias destacadas</h2><p class="mt-2 text-xs text-gray-500 uppercase tracking-[0.2em]">Formato Revista Digital</p></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <article onclick="openStoryModal('Rompiendo techos de cristal en el sector tecnológico', 'En esta entrevista exclusiva, exploramos los desafíos y triunfos de liderar equipos de ingeniería en empresas Fortune 500. Descubre cómo la empatía y la innovación técnica pueden ir de la mano para transformar la cultura corporativa y abrir puertas a las próximas generaciones de mujeres STEM.', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800')" class="magazine-card group cursor-pointer reveal">
+                    <div class="relative aspect-[4/3] bg-gray-100 border border-gray-200 mb-4 rounded-lg overflow-hidden shadow-sm group-hover:shadow-md transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 text-[10px] font-bold text-aura-dark uppercase tracking-wider rounded">Entrevista</div>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-gray-900 group-hover:text-aura-emerald transition-colors line-clamp-2">Rompiendo techos de cristal en el sector tecnológico</h3>
+                </article>
+                <article onclick="openStoryModal('De fundadora a inversora', 'El salto del emprendimiento al capital de riesgo no es sencillo. En esta sesión, analizamos las claves para identificar startups prometedoras y cómo el capital femenino está cambiando las reglas del juego en la independencia financiera global.', 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=800')" class="magazine-card group cursor-pointer reveal delay-100">
+                    <div class="relative aspect-[4/3] bg-gray-100 border border-gray-200 mb-4 rounded-lg overflow-hidden shadow-sm group-hover:shadow-md transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-gray-900 group-hover:text-aura-emerald transition-colors line-clamp-2">De fundadora a inversora: El camino a la independencia</h3>
+                </article>
+                <article onclick="openStoryModal('Liderazgo empático', 'Gestionar equipos remotos en diferentes zonas horarias requiere más que herramientas digitales; requiere conexión humana. Este caso de estudio revela estrategias prácticas para mantener la motivación y la salud mental en equipos de alto rendimiento.', 'https://images.unsplash.com/photo-1598550874175-4d0ef436c909?auto=format&fit=crop&q=80&w=800')" class="magazine-card group cursor-pointer reveal delay-200">
+                    <div class="relative aspect-[4/3] bg-gray-100 border border-gray-200 mb-4 rounded-lg overflow-hidden shadow-sm group-hover:shadow-md transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1598550874175-4d0ef436c909?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-gray-900 group-hover:text-aura-emerald transition-colors line-clamp-2">Liderazgo empático en tiempos de crisis global</h3>
+                </article>
+            </div>
+        </section>
+
+        <section id="mentorias" class="py-24 bg-white px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="border-b border-gray-200 pb-4 mb-12 flex flex-col md:flex-row justify-between md:items-end gap-4 reveal">
+                    <div><h2 class="text-3xl md:text-4xl font-serif font-bold text-aura-emerald">Calendario de Eventos</h2><p class="mt-2 text-xs text-gray-500 uppercase tracking-[0.2em]">Sesiones y Mentorías</p></div>
+                </div>
+                <div class="bg-aura-sand p-4 md:p-8 rounded-2xl shadow-sm border border-gray-100 reveal">
+                    <div class="calendar-grid rounded-xl overflow-hidden shadow-inner border border-gray-200">
+                        <div class="bg-white p-2 md:p-4 h-24 md:h-32 relative group cursor-pointer hover:bg-gray-50 transition-colors" onclick="openMentorshipModal('LIVE: Liderazgo Estratégico', 'Lunes 14, 10:00 AM')">
+                            <span class="text-xs font-bold text-gray-300 group-hover:text-gray-500">14</span>
+                            <div class="absolute inset-x-1 bottom-1 md:inset-x-2 md:bottom-2 bg-pink-50 border-l-4 border-pink-400 p-1 md:p-2 rounded hover:shadow-md transition-all active:scale-95">
+                                <span class="text-[10px] font-bold text-pink-600 block">LIVE TALLER</span><span class="text-[8px] text-pink-400 hidden md:block">10:00 AM</span>
+                            </div>
+                        </div>
+                        <div class="bg-white h-24 md:h-32 hidden sm:block relative"><span class="text-xs font-bold text-gray-200 p-4">15</span></div>
+                        <div class="bg-white h-24 md:h-32 hidden sm:block relative"><span class="text-xs font-bold text-gray-200 p-4">16</span></div>
+                        <div class="bg-white p-2 md:p-4 h-24 md:h-32 relative group cursor-pointer hover:bg-gray-50 transition-colors" onclick="openMentorshipModal('Networking Tech & Startups', 'Jueves 17, 15:00 PM')">
+                            <span class="text-xs font-bold text-gray-300 group-hover:text-gray-500">17</span>
+                            <div class="absolute inset-x-1 bottom-1 md:inset-x-2 md:bottom-2 bg-blue-50 border-l-4 border-blue-400 p-1 md:p-2 rounded hover:shadow-md transition-all active:scale-95">
+                                <span class="text-[10px] font-bold text-blue-600 block">NETWORKING</span><span class="text-[8px] text-blue-400 hidden md:block">15:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="bg-white p-2 md:p-4 h-24 md:h-32 relative group cursor-pointer hover:bg-gray-50 transition-colors" onclick="openMentorshipModal('Sesión 1 a 1: Revisión de CV', 'Viernes 18, Horario a elegir')">
+                            <span class="text-xs font-bold text-gray-300 group-hover:text-gray-500">18</span>
+                            <div class="absolute inset-x-1 bottom-1 md:inset-x-2 md:bottom-2 bg-purple-50 border-l-4 border-purple-400 p-1 md:p-2 rounded hover:shadow-md transition-all active:scale-95">
+                                <span class="text-[10px] font-bold text-purple-600 block">SESIÓN 1 a 1</span><span class="text-[8px] text-purple-400 hidden md:block">Cupos limitados</span>
+                            </div>
+                        </div>
+                        <div class="bg-white h-24 md:h-32 hidden sm:block p-4 relative"><span class="text-xs font-bold text-gray-200">19</span></div>
+                        <div class="bg-white h-24 md:h-32 hidden sm:block p-4 relative"><span class="text-xs font-bold text-gray-200">20</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="comunidad" class="py-24 px-6 max-w-7xl mx-auto border-t border-gray-200">
+            <div class="border-b border-gray-200 pb-4 mb-12 text-center reveal">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-aura-emerald">Mujeres de la comunidad</h2>
+                <p class="mt-2 text-xs text-gray-500 uppercase tracking-[0.2em]">Red de Apoyo Profesional</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl border border-gray-200 p-4 flex gap-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group reveal">
+                    <div class="w-16 h-20 bg-gray-100 rounded-lg overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <h4 class="font-bold text-gray-900 text-sm group-hover:text-aura-emerald">Directora de Producto</h4>
+                        <p class="text-xs text-gray-500 mt-1">Estrategia Ágil, UX/UI, Mentoría Tech</p>
+                        <a href="https://www.linkedin.com" target="_blank" class="inline-flex items-center text-[10px] text-blue-600 font-bold mt-2 hover:underline">Conectar en LinkedIn <span class="material-symbols-outlined text-[12px] ml-1">arrow_outward</span></a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl border border-gray-200 p-4 flex gap-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group reveal delay-100">
+                    <div class="w-16 h-20 bg-gray-100 rounded-lg overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <h4 class="font-bold text-gray-900 text-sm group-hover:text-aura-emerald">Consultora Financiera</h4>
+                        <p class="text-xs text-gray-500 mt-1">Inversiones, Riesgo, Finanzas Corp.</p>
+                        <a href="https://www.linkedin.com" target="_blank" class="inline-flex items-center text-[10px] text-blue-600 font-bold mt-2 hover:underline">Conectar en LinkedIn <span class="material-symbols-outlined text-[12px] ml-1">arrow_outward</span></a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl border border-gray-200 p-4 flex gap-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group reveal delay-200">
+                    <div class="w-16 h-20 bg-gray-100 rounded-lg overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1598550874175-4d0ef436c909?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <h4 class="font-bold text-gray-900 text-sm group-hover:text-aura-emerald">Ingeniera de Software</h4>
+                        <p class="text-xs text-gray-500 mt-1">Arquitectura Cloud, Python, React</p>
+                        <a href="https://www.linkedin.com" target="_blank" class="inline-flex items-center text-[10px] text-blue-600 font-bold mt-2 hover:underline">Conectar en LinkedIn <span class="material-symbols-outlined text-[12px] ml-1">arrow_outward</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-aura-dark text-white pt-16 pb-8 border-t-[8px] border-aura-pink">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10">
+            <div>
+                <a href="#" class="font-sans text-3xl font-black tracking-tighter text-white flex flex-col leading-none mb-4">WOMEN<span class="text-aura-pink">DECK</span></a>
+                <p class="text-xs text-gray-400">Impulsando mujeres en industrias donde necesitan ser vistas.</p>
+            </div>
+            <div>
+                <h5 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Plataforma</h5>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="#historias" class="hover:text-aura-pink transition-colors">Historias</a></li>
+                    <li><a href="#mentorias" class="hover:text-aura-pink transition-colors">Mentorías</a></li>
+                    <li><a href="#comunidad" class="hover:text-aura-pink transition-colors">Red de Apoyo</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Legal</h5>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="#" class="hover:text-aura-pink transition-colors">Privacidad</a></li>
+                    <li><a href="#" class="hover:text-aura-pink transition-colors">Términos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Suscríbete</h5>
+                <div class="flex bg-gray-800 rounded-full overflow-hidden focus-within:ring-1 focus-within:ring-aura-pink">
+                    <input type="email" placeholder="Tu correo" class="bg-transparent text-sm text-white px-4 py-2 w-full outline-none">
+                    <button class="bg-aura-pink px-4 text-white hover:bg-pink-600 transition-colors"><span class="material-symbols-outlined text-sm">send</span></button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-gray-800 text-center text-xs text-gray-500">&copy; 2026 Women Deck. Todos los derechos reservados.</div>
+    </footer>
+
+    <div id="auth-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-aura-dark/80 backdrop-blur-sm transition-opacity duration-300 opacity-0">
+        <div id="auth-card" class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full mx-4 transform scale-95 transition-transform duration-300 relative">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-gray-400 hover:text-aura-pink transition-colors"><span class="material-symbols-outlined">close</span></button>
+            <div class="flex border-b border-gray-200 mb-6">
+                <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 pb-2 font-bold text-sm border-b-2 border-aura-emerald text-aura-emerald transition-colors">Iniciar Sesión</button>
+                <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 pb-2 font-bold text-sm border-b-2 border-transparent text-gray-400 transition-colors">Crear Cuenta</button>
+            </div>
+            <form id="form-login" onsubmit="event.preventDefault(); simulateLogin();">
+                <input type="email" class="w-full px-4 py-3 mb-4 bg-gray-50 border border-gray-200 rounded-lg focus:border-aura-emerald outline-none" placeholder="tu@correo.com" required>
+                <input type="password" class="w-full px-4 py-3 mb-6 bg-gray-50 border border-gray-200 rounded-lg focus:border-aura-emerald outline-none" placeholder="Contraseña" required>
+                <button type="submit" class="w-full bg-aura-emerald text-white font-bold py-3 rounded-full hover:bg-aura-emeraldLight active:scale-95">Ingresar</button>
+            </form>
+            <form id="form-register" class="hidden" onsubmit="event.preventDefault(); simulateRegistration();">
+                <input type="text" id="reg-name" class="w-full px-4 py-3 mb-4 bg-gray-50 border border-gray-200 rounded-lg outline-none" placeholder="Nombre completo" required>
+                <input type="email" class="w-full px-4 py-3 mb-4 bg-gray-50 border border-gray-200 rounded-lg outline-none" placeholder="Correo" required>
+                <input type="password" class="w-full px-4 py-3 mb-6 bg-gray-50 border border-gray-200 rounded-lg outline-none" placeholder="Contraseña" required>
+                <button type="submit" class="w-full bg-aura-pink text-white font-bold py-3 rounded-full hover:bg-pink-600 active:scale-95">Continuar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="onboarding-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-aura-dark/80 backdrop-blur-md transition-opacity duration-300 opacity-0">
+        <div id="onboarding-card" class="bg-white rounded-2xl shadow-2xl p-8 max-w-lg w-full mx-4 transform scale-95 transition-transform duration-300 relative text-center">
+            <h3 class="font-serif text-3xl font-bold text-aura-emerald mb-2">Personaliza tu experiencia</h3>
+            <p class="text-sm text-gray-500 mb-6">Selecciona tus intereses para conectar con la red ideal.</p>
+            <div class="text-left mb-6">
+                <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">Industrias de interés</label>
+                <div class="flex flex-wrap gap-2" id="industry-tags">
+                    <button type="button" class="tag-btn border border-gray-200 text-gray-600 px-4 py-2 rounded-full text-xs font-bold hover:border-aura-emerald hover:text-aura-emerald" onclick="toggleTag(this, 'Tecnología')">Tecnología</button>
+                    <button type="button" class="tag-btn border border-gray-200 text-gray-600 px-4 py-2 rounded-full text-xs font-bold hover:border-aura-emerald hover:text-aura-emerald" onclick="toggleTag(this, 'Finanzas')">Finanzas</button>
+                    <button type="button" class="tag-btn border border-gray-200 text-gray-600 px-4 py-2 rounded-full text-xs font-bold hover:border-aura-emerald hover:text-aura-emerald" onclick="toggleTag(this, 'Marketing')">Marketing</button>
+                </div>
+            </div>
+            <div class="text-left mb-8">
+                <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">¿Qué buscas en Women Deck?</label>
+                <div class="flex flex-col gap-3">
+                    <label class="flex items-center gap-3 text-sm text-gray-700 cursor-pointer"><input type="checkbox" class="accent-aura-emerald w-4 h-4" checked> Encontrar una Mentora</label>
+                    <label class="flex items-center gap-3 text-sm text-gray-700 cursor-pointer"><input type="checkbox" class="accent-aura-emerald w-4 h-4"> Networking y Eventos</label>
+                    <label class="flex items-center gap-3 text-sm text-gray-700 cursor-pointer"><input type="checkbox" class="accent-aura-emerald w-4 h-4"> Publicar mi Hoja de Vida</label>
+                </div>
+            </div>
+            <button onclick="finishOnboarding()" class="w-full bg-aura-emerald text-white font-bold py-3 rounded-full shadow-lg hover:bg-aura-emeraldLight active:scale-95">Ir a mi Dashboard</button>
+        </div>
+    </div>
+
+    <div id="story-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-aura-dark/80 backdrop-blur-sm transition-opacity duration-300 opacity-0">
+        <div id="story-card" class="bg-white rounded-2xl shadow-2xl overflow-hidden max-w-2xl w-full mx-4 transform scale-95 transition-transform duration-300 relative flex flex-col md:flex-row h-[80vh] md:h-[60vh]">
+            <button onclick="closeStoryModal()" class="absolute top-4 right-4 bg-white/50 backdrop-blur rounded-full p-1 text-gray-800 hover:text-aura-pink transition-colors z-10"><span class="material-symbols-outlined">close</span></button>
+            <div class="w-full md:w-1/2 h-48 md:h-full"><img id="story-img" src="" class="w-full h-full object-cover"></div>
+            <div class="w-full md:w-1/2 p-8 overflow-y-auto">
+                <span class="text-[10px] font-bold text-aura-pink uppercase mb-2 block">Mini Entrevista</span>
+                <h3 id="story-title" class="font-serif text-2xl font-bold text-aura-emerald mb-4"></h3>
+                <p id="story-text" class="text-sm text-gray-600 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="cv-modal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-aura-dark/90 backdrop-blur-md transition-opacity duration-300 opacity-0">
+        <div id="cv-card" class="bg-white rounded-2xl shadow-2xl p-8 max-w-xl w-full mx-4 transform scale-95 transition-transform duration-300 relative">
+            <button onclick="closeCVModal()" class="absolute top-4 right-4 text-gray-400 hover:text-aura-pink"><span class="material-symbols-outlined">close</span></button>
+            <div id="cv-step-1" class="text-center">
+                <h3 class="font-serif text-3xl font-bold text-aura-emerald mb-2">Analizador de CV con IA</h3>
+                <p class="text-sm text-gray-500 mb-6">Sube tu Hoja de Vida en PDF. Nuestra IA analizará tu perfil y te recomendará empleos match.</p>
+                <div class="border-2 border-dashed border-gray-300 rounded-xl p-8 mb-6 hover:border-aura-pink transition-colors bg-gray-50 cursor-pointer" onclick="document.getElementById('file-upload').click()">
+                    <span class="material-symbols-outlined text-4xl text-gray-400 mb-2">upload_file</span>
+                    <p class="text-sm font-bold text-gray-700">Haz clic para subir tu PDF</p>
+                    <input type="file" id="file-upload" class="hidden" accept=".pdf" onchange="fileSelected(this)">
+                </div>
+                <button onclick="startAIAnalysis()" id="btn-analyze" class="w-full bg-gray-300 text-gray-500 font-bold py-3 rounded-full transition-all" disabled>Analizar con IA</button>
+            </div>
+            <div id="cv-step-2" class="hidden text-center py-8">
+                <div class="loader mb-6"></div>
+                <h3 class="font-serif text-2xl font-bold text-aura-emerald animate-pulse">La IA está leyendo tu perfil...</h3>
+            </div>
+            <div id="cv-step-3" class="hidden">
+                <div class="text-center mb-6">
+                    <span class="material-symbols-outlined text-4xl text-green-500 mb-2">task_alt</span>
+                    <h3 class="font-serif text-2xl font-bold text-aura-emerald">¡Match Encontrado!</h3>
+                </div>
+                <div id="job-recommendations" class="flex flex-col gap-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-6 right-6 z-[90]">
+        <div id="chat-window" class="absolute bottom-16 right-0 w-[300px] md:w-[350px] bg-white rounded-2xl shadow-2xl border border-gray-100 hidden flex-col overflow-hidden transform origin-bottom-right transition-all duration-300 scale-50 opacity-0 mb-4">
+            <div class="bg-aura-emerald p-4 flex items-center justify-between text-white">
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined">support_agent</span><h4 class="font-bold text-sm">Asistente AURA</h4></div>
+                <button onclick="toggleChat()" class="text-white hover:text-aura-blush"><span class="material-symbols-outlined text-sm">close</span></button>
+            </div>
+            <div id="chat-messages" class="h-80 p-4 overflow-y-auto bg-gray-50 flex flex-col gap-3 text-sm no-scrollbar">
+                <div id="welcome-msg" class="self-start bg-white border border-gray-200 p-3 rounded-2xl rounded-tl-none shadow-sm text-gray-700">¡Hola! 👋 ¿En qué te ayudo hoy?</div>
+            </div>
+            <div class="p-3 border-t border-gray-100 flex gap-2 bg-white">
+                <input type="text" id="chat-input" class="flex-1 px-4 py-2 text-sm border border-gray-200 rounded-full outline-none focus:border-aura-pink" placeholder="Escribe...">
+                <button onclick="sendChatMessage()" class="bg-aura-pink text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-pink-600 active:scale-95"><span class="material-symbols-outlined text-[18px]">send</span></button>
+            </div>
+        </div>
+        <button onclick="toggleChat()" class="bg-aura-pink text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-all duration-300 relative">
+            <span id="chat-icon" class="material-symbols-outlined text-2xl transition-transform duration-300">chat</span>
+        </button>
+    </div>
+
+    <script>
+        let userName = "Usuaria";
+        let userIndustries = [];
+
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active'); obs.unobserve(entry.target); }});
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function openModal(id, cardId) {
+            const m = document.getElementById(id); const c = document.getElementById(cardId);
+            m.classList.remove('hidden'); m.classList.add('flex');
+            setTimeout(() => { m.classList.remove('opacity-0'); c.classList.remove('scale-95'); c.classList.add('scale-100'); }, 10);
+        }
+        function closeModal(id, cardId) {
+            const m = document.getElementById(id); const c = document.getElementById(cardId);
+            m.classList.add('opacity-0'); c.classList.remove('scale-100'); c.classList.add('scale-95');
+            setTimeout(() => { m.classList.add('hidden'); m.classList.remove('flex'); }, 300);
+        }
+
+        function openAuthModal(type = 'login') { openModal('auth-modal', 'auth-card'); switchAuthTab(type); }
+        function closeAuthModal() { closeModal('auth-modal', 'auth-card'); }
+        function switchAuthTab(type) {
+            const fl = document.getElementById('form-login'), fr = document.getElementById('form-register');
+            const tl = document.getElementById('tab-login'), tr = document.getElementById('tab-register');
+            if (type === 'login') {
+                fl.classList.remove('hidden'); fr.classList.add('hidden');
+                tl.className = "flex-1 pb-2 font-bold text-sm border-b-2 border-aura-emerald text-aura-emerald transition-colors";
+                tr.className = "flex-1 pb-2 font-bold text-sm border-b-2 border-transparent text-gray-400 transition-colors";
+            } else {
+                fr.classList.remove('hidden'); fl.classList.add('hidden');
+                tr.className = "flex-1 pb-2 font-bold text-sm border-b-2 border-aura-emerald text-aura-emerald transition-colors";
+                tl.className = "flex-1 pb-2 font-bold text-sm border-b-2 border-transparent text-gray-400 transition-colors";
+            }
+        }
+        
+        function simulateLogin() { userName = "Usuaria"; closeAuthModal(); updateUIToLoggedIn(); }
+        function simulateRegistration() {
+            userName = document.getElementById('reg-name').value || "Usuaria";
+            closeAuthModal();
+            setTimeout(() => { openModal('onboarding-modal', 'onboarding-card'); }, 300);
+        }
+
+        function toggleTag(btn, industry) {
+            const isActive = btn.classList.toggle('bg-aura-emerald');
+            btn.classList.toggle('text-white'); btn.classList.toggle('border-aura-emerald');
+            if(isActive) userIndustries.push(industry);
+            else userIndustries = userIndustries.filter(i => i !== industry);
+        }
+
+        function finishOnboarding() {
+            if(userIndustries.length === 0) userIndustries = ['Empresarial'];
+            closeModal('onboarding-modal', 'onboarding-card');
+            setTimeout(updateUIToLoggedIn, 300);
+        }
+
+        function updateUIToLoggedIn() {
+            document.getElementById('nav-actions').innerHTML = `
+                <div class="flex items-center gap-3 cursor-pointer group">
+                    <div class="text-right hidden md:block"><p class="text-[10px] text-gray-500 uppercase tracking-widest m-0 leading-none">Bienvenida</p><p class="text-sm font-bold text-aura-emerald leading-tight">${userName}</p></div>
+                    <div class="w-10 h-10 bg-aura-emerald rounded-full shadow flex items-center justify-center text-white font-bold">${userName.charAt(0).toUpperCase()}</div>
+                </div>
+            `;
+            document.getElementById('hero-cta-container').innerHTML = `
+                <button onclick="openCVModal()" class="inline-flex items-center justify-center px-8 py-4 bg-aura-pink text-white rounded-full font-bold shadow-[0_0_20px_rgba(232,72,138,0.4)] hover:bg-pink-600 active:scale-95 transition-all duration-300">
+                    <span class="material-symbols-outlined mr-2">auto_awesome</span> Analizar mi CV con IA
+                </button>
+            `;
+            document.getElementById('welcome-msg').innerHTML = `¡Hola <b>${userName}</b>! He personalizado tu feed con ${userIndustries.join(', ')}.`;
+        }
+
+        function openStoryModal(title, text, img) {
+            document.getElementById('story-title').textContent = title;
+            document.getElementById('story-text').textContent = text;
+            document.getElementById('story-img').src = img;
+            openModal('story-modal', 'story-card');
+        }
+        function closeStoryModal() { closeModal('story-modal', 'story-card'); }
+
+        function openMentorshipModal(title, time) {
+            alert(`Reserva exitosa para:\n${title}\nHorario: ${time}\nTe hemos enviado los detalles a tu correo.`);
+        }
+
+        function openCVModal() {
+            document.getElementById('cv-step-1').classList.remove('hidden');
+            document.getElementById('cv-step-2').classList.add('hidden');
+            document.getElementById('cv-step-3').classList.add('hidden');
+            openModal('cv-modal', 'cv-card');
+        }
+        function closeCVModal() { closeModal('cv-modal', 'cv-card'); }
+        
+        function fileSelected(input) {
+            if(input.files.length > 0) {
+                const btn = document.getElementById('btn-analyze');
+                btn.disabled = false;
+                btn.className = "w-full bg-aura-pink text-white font-bold py-3 rounded-full hover:bg-pink-600 active:scale-95 shadow-lg";
+                btn.textContent = `Analizar "${input.files[0].name}"`;
+            }
+        }
+
+        function startAIAnalysis() {
+            document.getElementById('cv-step-1').classList.add('hidden');
+            document.getElementById('cv-step-2').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('cv-step-2').classList.add('hidden');
+                document.getElementById('cv-step-3').classList.remove('hidden');
+                const container = document.getElementById('job-recommendations');
+                const ind = userIndustries.length > 0 ? userIndustries[0] : 'Tecnología';
+                container.innerHTML = `
+                    <div class="border border-gray-200 rounded-lg p-4 flex justify-between items-center bg-gray-50">
+                        <div class="text-left"><h4 class="font-bold text-aura-dark text-sm">Directora de ${ind}</h4><p class="text-[10px] text-gray-500 mt-1">98% Match con tu perfil</p></div>
+                        <button onclick="applyToJob('Directora de ${ind}')" class="bg-aura-emerald text-white text-xs px-4 py-2 rounded-full font-bold hover:bg-aura-emeraldLight">Aplicar</button>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4 flex justify-between items-center bg-gray-50">
+                        <div class="text-left"><h4 class="font-bold text-aura-dark text-sm">Especialista en ${ind} Senior</h4><p class="text-[10px] text-gray-500 mt-1">92% Match con tu perfil</p></div>
+                        <button onclick="applyToJob('Especialista en ${ind} Senior')" class="bg-aura-emerald text-white text-xs px-4 py-2 rounded-full font-bold hover:bg-aura-emeraldLight">Aplicar</button>
+                    </div>
+                `;
+            }, 3000);
+        }
+
+        function applyToJob(jobTitle) {
+            alert(`¡CV Enviado! 🚀\n\nHas aplicado con éxito a la vacante: "${jobTitle}".\n\nEl equipo de reclutamiento revisará tu perfil IA. Mantente atenta a tu correo electrónico para las próximas etapas del proceso.`);
+            closeCVModal();
+        }
+
+        const chatWindow = document.getElementById('chat-window'), chatInput = document.getElementById('chat-input'), chatMessages = document.getElementById('chat-messages'), chatIcon = document.getElementById('chat-icon');
+        let chatAbierto = false;
+        function toggleChat() {
+            chatAbierto = !chatAbierto;
+            if (chatAbierto) {
+                chatWindow.classList.remove('hidden'); chatWindow.classList.add('flex');
+                setTimeout(() => { chatWindow.classList.remove('scale-50', 'opacity-0'); chatWindow.classList.add('scale-100', 'opacity-100'); }, 10);
+                chatIcon.textContent = 'keyboard_arrow_down';
+            } else {
+                chatWindow.classList.remove('scale-100', 'opacity-100'); chatWindow.classList.add('scale-50', 'opacity-0');
+                setTimeout(() => { chatWindow.classList.add('hidden'); chatWindow.classList.remove('flex'); }, 300);
+                chatIcon.textContent = 'chat';
+            }
+        }
+        function sendChatMessage() {
+            const text = chatInput.value.trim(); if (!text) return;
+            chatMessages.innerHTML += `<div class="self-end bg-aura-pink text-white p-3 rounded-2xl rounded-tr-none shadow-sm max-w-[85%]">${text}</div>`;
+            chatInput.value = ''; chatMessages.scrollTop = chatMessages.scrollHeight;
+            setTimeout(() => {
+                chatMessages.innerHTML += `<div class="self-start bg-white border border-gray-200 p-3 rounded-2xl rounded-tl-none shadow-sm max-w-[85%] text-gray-700 italic">Analizando tu consulta...</div>`;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 800);
+        }
+        chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendChatMessage(); });
+    </script>
+</body>
+</html>
